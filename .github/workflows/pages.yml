@@ -48,7 +48,7 @@ jobs:
           echo "IndexNow key file is not publicly accessible or does not match the expected key" >&2
           exit 1
 
-      - name: Submit the site root to IndexNow
+      - name: Submit the site pages to IndexNow
         env:
           KEY: dcf6010738d8aecef689e5ebeb6b0026
           KEY_LOCATION: https://av974.github.io/Keo-udvi-ebp-site/dcf6010738d8aecef689e5ebeb6b0026.txt
@@ -58,7 +58,7 @@ jobs:
             --output "$response_file" --write-out '%{http_code}' \
             --request POST 'https://api.indexnow.org/indexnow' \
             --header 'Content-Type: application/json; charset=utf-8' \
-            --data "{\"host\":\"av974.github.io\",\"key\":\"${KEY}\",\"keyLocation\":\"${KEY_LOCATION}\",\"urlList\":[\"https://av974.github.io/Keo-udvi-ebp-site/\"]}")"
+            --data "{\"host\":\"av974.github.io\",\"key\":\"${KEY}\",\"keyLocation\":\"${KEY_LOCATION}\",\"urlList\":[\"https://av974.github.io/Keo-udvi-ebp-site/\",\"https://av974.github.io/Keo-udvi-ebp-site/assistant.html\",\"https://av974.github.io/Keo-udvi-ebp-site/media/\"]}")"
           echo "IndexNow HTTP status: $http_code"
           cat "$response_file"
           case "$http_code" in
