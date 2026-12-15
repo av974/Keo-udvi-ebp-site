@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f6">
+  <meta name="description" content="Outil d’orientation : utiliser KEO avec votre IA, parcours guidé sans IA, IA locale expérimentale. Aucune donnée envoyée par ce site.">
+  <title>KEO — Assistant d’orientation</title>
+  <link rel="icon" href="./assets/keo-emblem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assistant.css">
+</head>
+<body class="assistant-page">
+  <a href="#main" class="skip-link">Aller au contenu</a>
+
+  <aside class="urgence-bandeau" role="region" aria-label="Numéros d’urgence">
+    <p><strong>Urgence :</strong> <strong>15</strong> ou <strong>112</strong> (danger immédiat) · <strong>3114</strong> (idées suicidaires, 24 h/24 et 7 j/7)</p>
+    <p class="urgence-note">France ; à adapter selon le pays. Source : §22.4 du <a href="https://github.com/av974/Keo-udvi-ebp/blob/main/keo-udvi-ebp.md">document maître</a>.</p>
+  </aside>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="KEO, accueil"><img src="./assets/keo-emblem.svg" alt="" width="34" height="34" decoding="async"><span>KEO <small>UDVI · EBP</small></span></a>
+      <nav class="nav-links" aria-label="Navigation principale"><a href="./">Accueil</a><a href="#partie-a">Avec votre IA</a><a href="#partie-b">Parcours guidé</a><a href="#partie-c">IA locale</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="container assistant-main">
+    <h1>Assistant d’orientation</h1>
+    <p class="avertissement"><strong>Outil d’orientation. Ne remplace ni un professionnel, ni un bénévole. Réponses possiblement incomplètes.</strong></p>
+    <p class="note">Cette page est entièrement statique : elle n’utilise ni cookie, ni traceur, ni compte, et n’envoie aucune donnée. Ne saisissez ni nom, ni téléphone, ni adresse, ni information de santé.</p>
+
+    <!-- PARTIE A -->
+    <section id="partie-a" class="bloc" aria-labelledby="titre-a">
+      <h2 id="titre-a">A · Utiliser KEO avec votre IA</h2>
+      <ol class="etapes-liste">
+        <li>Copiez le bloc KEO.</li>
+        <li>Ouvrez votre service d’IA habituel.</li>
+        <li>Collez le bloc, puis posez votre question.</li>
+      </ol>
+      <p><button type="button" class="btn" id="copier-bloc">Copier le bloc KEO</button></p>
+      <p id="copie-statut" class="statut" role="status" aria-live="polite"></p>
+      <ul class="services">
+        <li><a class="btn btn-secondary" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude <span class="sr-only">(nouvel onglet)</span><span aria-hidden="true">↗</span></a></li>
+        <li><a class="btn btn-secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT <span class="sr-only">(nouvel onglet)</span><span aria-hidden="true">↗</span></a></li>
+        <li><a class="btn btn-secondary" href="https://chat.mistral.ai/" target="_blank" rel="noopener noreferrer">Le Chat <span class="sr-only">(nouvel onglet)</span><span aria-hidden="true">↗</span></a></li>
+        <li><a class="btn btn-secondary" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot <span class="sr-only">(nouvel onglet)</span><span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p class="note">Copiez le bloc, collez-le, puis posez votre question. Aucun lien pré-rempli n’est utilisé. La conversation se déroule chez le service choisi, selon ses conditions.</p>
+      <details>
+        <summary>Voir le texte du bloc</summary>
+        <textarea id="bloc-texte" readonly rows="10" aria-label="Texte du bloc KEO" spellcheck="false">Chargement…</textarea>
+      </details>
+    </section>
+
+    <!-- PARTIE B -->
+    <section id="partie-b" class="bloc" aria-labelledby="titre-b">
+      <h2 id="titre-b">B · Parcours guidé, sans IA</h2>
+      <p>Les extraits affichés sont recopiés tels quels du <a id="lien-maitre" href="https://github.com/av974/Keo-udvi-ebp/blob/main/keo-udvi-ebp.md">document maître</a>, avec leur numéro de section. La sélection des fiches proposées est éditoriale : vérifiez-la dans le maître.</p>
+      <form id="parcours" novalidate>
+        <fieldset>
+          <legend>Étape 1 · Vous êtes…</legend>
+          <label><input type="radio" name="role" value="personne"> la personne concernée</label>
+          <label><input type="radio" name="role" value="proche"> un proche</label>
+          <label><input type="radio" name="role" value="benevole"> un bénévole ou un intervenant</label>
+        </fieldset>
+        <fieldset>
+          <legend>Étape 2 · Vous voulez…</legend>
+          <label><input type="radio" name="but" value="urgence"> réagir à une urgence</label>
+          <label><input type="radio" name="but" value="comprendre"> comprendre une situation</label>
+          <label><input type="radio" name="but" value="fiche"> trouver une fiche</label>
+          <label><input type="radio" name="but" value="echange"> préparer un échange</label>
+        </fieldset>
+        <p><button type="submit" class="btn">Voir les extraits</button></p>
+      </form>
+      <div id="recherche-zone" hidden>
+        <label for="recherche">Rechercher dans les titres des fiches (PSY001–PSY030, MS001–MS060)</label>
+        <input id="recherche" type="search" autocomplete="off" placeholder="ex. sommeil, logement, deuil">
+      </div>
+      <div id="resultats" aria-live="polite" tabindex="-1"></div>
+    </section>
+
+    <!-- PARTIE C -->
+    <section id="partie-c" class="bloc" aria-labelledby="titre-c">
+      <h2 id="titre-c">C · IA locale (expérimental)</h2>
+      <p class="etiquette-ia"><strong>IA expérimentale, peut se tromper. Ne pas utiliser en urgence. Ne remplace pas un professionnel.</strong></p>
+      <p>Désactivée par défaut. Le modèle (<span id="modele-nom">Qwen2.5-0.5B-Instruct</span>, licence Apache 2.0) s’exécute dans votre navigateur : vos messages ne sont envoyés nulle part. Il nécessite WebGPU et environ 1 Go de mémoire graphique.</p>
+      <p><button type="button" class="btn btn-secondary" id="ia-activer">Essayer l’IA locale (expérimental)</button></p>
+
+      <div id="ia-confirmation" class="confirmation" hidden role="alertdialog" aria-labelledby="ia-conf-titre" aria-describedby="ia-conf-texte">
+        <h3 id="ia-conf-titre">Télécharger le modèle ?</h3>
+        <p id="ia-conf-texte">Le téléchargement représente plusieurs centaines de Mo (environ 0,3 à 0,4 Go, estimation) et peut consommer votre forfait mobile : privilégiez le Wi-Fi. Les fichiers du modèle sont téléchargés depuis les serveurs de Hugging Face et de GitHub (adresses IP visibles de ces services) puis conservés dans le stockage de votre navigateur ; vous pourrez les effacer. Aucun de vos messages n’est envoyé.</p>
+        <p><button type="button" class="btn" id="ia-confirmer">Télécharger et activer</button> <button type="button" class="btn btn-secondary" id="ia-annuler">Annuler</button></p>
+      </div>
+
+      <p id="ia-statut" class="statut" role="status" aria-live="polite"></p>
+      <progress id="ia-progres" max="1" value="0" hidden aria-label="Progression du téléchargement"></progress>
+
+      <div id="ia-chat" hidden>
+        <p class="etiquette-ia"><strong>IA expérimentale, peut se tromper. Ne pas utiliser en urgence. Ne remplace pas un professionnel.</strong></p>
+        <form id="ia-form">
+          <label for="ia-question">Votre question (sans nom, téléphone, adresse ni information de santé)</label>
+          <textarea id="ia-question" rows="3"></textarea>
+          <p><button type="submit" class="btn" id="ia-envoyer">Envoyer</button></p>
+        </form>
+        <div id="ia-urgence" class="urgence-bandeau" role="alert" tabindex="-1" hidden>
+          <p><strong>Cette question évoque peut-être un danger. Le modèle ne répond pas seul.</strong></p>
+          <p><strong>15</strong> ou <strong>112</strong> (danger immédiat) · <strong>3114</strong> (idées suicidaires, 24 h/24 et 7 j/7). France ; à adapter selon le pays.</p>
+        </div>
+        <div id="ia-reponse" class="reponse" aria-live="polite"></div>
+        <p><button type="button" class="btn btn-secondary" id="ia-effacer">Effacer le modèle</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>Présentation éditoriale indépendante. Elle ne constitue ni une validation clinique, ni un avis professionnel, ni une affiliation.</p>
+    <p><strong>Non affilié à Balise Psy.</strong></p>
+    <p class="priority-note">Dépôts d’antériorité Copyright01 : <a href="https://copyright01.com/certificat/904BF2834AFBDAE39F625832C2F64603" rel="noopener">CR-2026-99437</a> (archive V15.9.0), <a href="https://copyright01.com/certificat/B6AF5D00FBFFF273FA4017572E4A1A6E" rel="noopener">CR-2026-05908</a> (dépôt canonique), <a href="https://copyright01.com/certificat/E38254BD5EF5FFD60D9A6E51C0B5D4C0" rel="noopener">CR-2026-49538</a> (site). Preuve de date, ni validation ni affiliation.</p>
+  </footer>
+  <script type="module" src="./assistant.js"></script>
+</body>
+</html>
