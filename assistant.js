@@ -1,4 +1,6 @@
 // Assistant KEO : 100 % statique, aucune donnée envoyée, aucun stockage.
+import { norm, estUrgence } from "./urgence.js";
+
 const MODEL_ID = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
 const $ = (s) => document.querySelector(s);
 
@@ -17,11 +19,6 @@ const SELECTION = {
   },
 };
 
-const URGENCE_RE =
-  /suicid|me tuer|se tuer|en finir|mourir|envie de vivre|idees noires|me faire du mal|automutil|danger|violen|frapp|overdose|agress|menace|\bviol(e|er|ee|s)?\b|\barme\b|\bsang\b/;
-
-const norm = (s) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "'");
 
 let DATA = null;
 let BLOC = "";
@@ -143,7 +140,10 @@ $("#recherche").addEventListener("input", (ev) => {
   const trouvees = DATA.fiches.filter((f) => norm(`${f.id} ${f.title} ${f.command}`).includes(q));
   if (!trouvees.length) {
     const p = document.createElement("p");
-    p.textContent = "Aucun titre ne correspond.";
+    const m = q.match(/^(psy|ms)\s*(\d{1,3})$/);
+    p.textContent = m
+      ? `ID INCONNU : ${m[1].toUpperCase()}${m[2].padStart(3, "0")}`
+      : "Aucun titre ne correspond.";
     zone.replaceChildren(p);
     return;
   }
@@ -218,7 +218,7 @@ $("#ia-form").addEventListener("submit", async (ev) => {
   const urg = $("#ia-urgence");
   if (!question || !engine || !DATA) return;
   // Filtre JavaScript, avant tout appel au modèle.
-  if (URGENCE_RE.test(norm(question))) {
+  if (estUrgence(question)) {
     urg.hidden = false;
     rep.textContent = "";
     urg.focus();

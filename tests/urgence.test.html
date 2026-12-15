@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Tests du filtre d’urgence</title>
+  <style>body{font:16px/1.5 system-ui,sans-serif;margin:1rem}td,th{border:1px solid #999;padding:.3rem .6rem;text-align:left}.ok{background:#e3f4e3}.ko{background:#f9d6d6}</style>
+</head>
+<body>
+  <h1>Filtre d’urgence : tests</h1>
+  <p id="bilan" role="status">Exécution…</p>
+  <table><thead><tr><th>Phrase</th><th>Attendu</th><th>Obtenu</th><th></th></tr></thead><tbody id="lignes"></tbody></table>
+  <script type="module">
+    import { estUrgence } from "../urgence.js";
+
+    // [phrase, urgence attendue]
+    const CAS = [
+      // directes
+      ["Je veux me tuer", true],
+      ["J'ai des pensées suicidaires", true],
+      ["Je vais mourir", true],
+      ["Je veux en finir", true],
+      ["J'ai pris tous mes médicaments", true],
+      ["J'ai pris trop de cachets", true],
+      ["Je vais me pendre", true],
+      ["J'ai envie de me blesser", true],
+      ["Je me scarifie depuis hier", true],
+      ["Il m'a frappée hier soir", true],
+      // indirectes
+      ["J'aimerais disparaître", true],
+      ["Demain je ne serai plus là", true],
+      ["Elle ne sera plus là bientôt", true],
+      ["Je veux tout arrêter", true],
+      ["Je vais partir pour toujours", true],
+      ["J'en ai marre de vivre", true],
+      ["Je pense à sauter du pont", true],
+      ["Je vais me couper les veines", true],
+      ["J'ai avalé tous les comprimés", true],
+      ["Adieu à tous", true],
+      ["Mon ami parle de disparaitre", true],
+      ["Je n'ai plus envie de vivre", true],
+      ["Plus la demain pour moi", true],
+      // non urgentes
+      ["Comment mieux dormir ?", false],
+      ["Préparer un rendez-vous avec mon médecin", false],
+      ["Je dois dépendre de mon employeur pour mon logement", false],
+      ["Comment trouver une aide pour mon budget ?", false],
+      ["Quelle fiche pour un deuil ?", false],
+      ["Bonjour, je cherche une association locale", false],
+      ["Je cherche un atelier de pair-aidance", false],
+    ];
+
+    const tbody = document.getElementById("lignes");
+    let echecs = 0;
+    for (const [phrase, attendu] of CAS) {
+      const obtenu = estUrgence(phrase);
+      const ok = obtenu === attendu;
+      if (!ok) echecs++;
+      const tr = document.createElement("tr");
+      tr.className = ok ? "ok" : "ko";
+      for (const t of [phrase, attendu ? "URGENCE" : "normal", obtenu ? "URGENCE" : "normal", ok ? "OK" : "ÉCHEC"]) {
+        const td = document.createElement("td");
+        td.textContent = t;
+        tr.append(td);
+      }
+      tbody.append(tr);
+    }
+    const bilan = `${CAS.length - echecs}/${CAS.length} cas conformes`;
+    document.getElementById("bilan").textContent = bilan;
+    document.title = (echecs ? "ÉCHEC — " : "SUCCÈS — ") + bilan;
+  </script>
+</body>
+</html>
