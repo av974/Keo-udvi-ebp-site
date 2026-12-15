@@ -28,3 +28,40 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the public IndexNow key
+        env:
+          KEY: dcf6010738d8aecef689e5ebeb6b0026
+          KEY_LOCATION: https://av974.github.io/Keo-udvi-ebp-site/dcf6010738d8aecef689e5ebeb6b0026.txt
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            key_content="$(curl --silent --show-error --location --fail --retry 3 --retry-delay 10 --max-time 30 "$KEY_LOCATION" 2>/dev/null)" || true
+            if [ "$key_content" = "$KEY" ]; then
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "IndexNow key file is not publicly accessible or does not match the expected key" >&2
+          exit 1
+
+      - name: Submit the site root to IndexNow
+        env:
+          KEY: dcf6010738d8aecef689e5ebeb6b0026
+          KEY_LOCATION: https://av974.github.io/Keo-udvi-ebp-site/dcf6010738d8aecef689e5ebeb6b0026.txt
+        run: |
+          response_file="$(mktemp)"
+          http_code="$(curl --silent --show-error --location --retry 3 --retry-delay 10 --retry-all-errors --max-time 30 \
+            --output "$response_file" --write-out '%{http_code}' \
+            --request POST 'https://api.indexnow.org/indexnow' \
+            --header 'Content-Type: application/json; charset=utf-8' \
+            --data "{\"host\":\"av974.github.io\",\"key\":\"${KEY}\",\"keyLocation\":\"${KEY_LOCATION}\",\"urlList\":[\"https://av974.github.io/Keo-udvi-ebp-site/\"]}")"
+          echo "IndexNow HTTP status: $http_code"
+          cat "$response_file"
+          case "$http_code" in
+            200|202) exit 0 ;;
+            *) exit 1 ;;
+          esac
