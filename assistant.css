@@ -1,0 +1,35 @@
+.assistant-page{font-size:1.0625rem}
+.urgence-bandeau{background:#fff7f0;color:#552b22;border-bottom:4px solid #a3543d;padding:.75rem 1.25rem;text-align:center}
+.urgence-bandeau p{margin:.2rem 0}
+.urgence-bandeau a{color:#552b22}
+.urgence-note{font-size:.9rem}
+#ia-urgence{border:2px solid #a3543d;border-radius:12px;margin:1rem 0}
+.assistant-main{max-width:820px;padding-bottom:3rem}
+.assistant-main h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,5vw,2.6rem);margin:1.5rem 0 .5rem}
+.avertissement{background:#f1f5f2;border-left:4px solid var(--accent);padding:.75rem 1rem;border-radius:8px}
+.bloc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.25rem 1.5rem;margin:1.5rem 0}
+.bloc h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin-top:0}
+.etapes-liste{padding-left:1.4rem}
+.services{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.statut{min-height:1.5em;color:var(--accent-hover);font-weight:600}
+fieldset{border:1px solid var(--border);border-radius:12px;margin:0 0 1rem;padding:.75rem 1rem}
+legend{font-weight:700;padding:0 .4rem}
+fieldset label{display:block;padding:.45rem 0;min-height:44px}
+fieldset input{width:1.2rem;height:1.2rem;margin-right:.5rem;vertical-align:middle}
+textarea,input[type=search]{width:100%;font:inherit;padding:.6rem;border:2px solid #7d8a88;border-radius:8px;background:#fff;color:var(--text-main)}
+#bloc-texte{font-size:.85rem;line-height:1.4}
+label[for=recherche],label[for=ia-question]{display:block;font-weight:600;margin-bottom:.3rem}
+.extrait{border:1px solid var(--border);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;background:#fcfbf9}
+.extrait h3{font-size:1.05rem;margin:0 0 .4rem}
+.extrait .ref{font-size:.9rem;color:var(--text-muted)}
+.extrait .texte{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0}
+.etiquette-ia{background:#fff7f0;color:#552b22;border:2px solid #a3543d;border-radius:8px;padding:.6rem .9rem}
+.confirmation{border:2px solid var(--accent);border-radius:12px;padding:1rem;margin:1rem 0;background:#f1f5f2}
+.confirmation h3{margin-top:0}
+.reponse{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--border);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;min-height:3rem}
+.reponse:empty{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.priority-note{max-width:760px;margin:.6rem auto}
+button.btn{cursor:pointer;font:inherit;font-weight:650}
+progress{width:100%;height:1rem}
+@media (max-width:480px){.bloc{padding:1rem}.btn{width:100%}.services li{flex:1 1 45%}}
