@@ -13,7 +13,7 @@
 <body class="assistant-page">
   <a href="#main" class="skip-link">Aller au contenu</a>
 
-  <aside class="urgence-bandeau" role="region" aria-label="Numéros d’urgence">
+  <aside id="aide-urgence" class="urgence-bandeau" role="region" aria-label="Numéros d’urgence" tabindex="-1">
     <p><strong>Urgence :</strong> <strong>15</strong> ou <strong>112</strong> (danger immédiat) · <strong>3114</strong> (idées suicidaires, 24 h/24 et 7 j/7)</p>
     <p class="urgence-note">France ; à adapter selon le pays. Source : §22.4 du <a href="https://github.com/av974/Keo-udvi-ebp/blob/main/keo-udvi-ebp.md">document maître</a>.</p>
   </aside>
@@ -108,6 +108,7 @@
           <p><strong>15</strong> ou <strong>112</strong> (danger immédiat) · <strong>3114</strong> (idées suicidaires, 24 h/24 et 7 j/7). France ; à adapter selon le pays.</p>
         </div>
         <div id="ia-reponse" class="reponse" aria-live="polite"></div>
+        <p>Le filtre peut manquer une situation urgente. En cas de danger immédiat, contactez les services d’urgence de votre pays. <a href="#aide-urgence">Voir les informations d’urgence</a>.</p>
         <p><button type="button" class="btn btn-secondary" id="ia-effacer">Effacer le modèle</button></p>
       </div>
     </section>
