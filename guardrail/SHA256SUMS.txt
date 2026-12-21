@@ -2,3 +2,5 @@
 875cb9a906046bb21f2e74fcfd21ad9bc7a21beb9cf408fdb4c40e61d5ea4776  KEO-UDVI-EBP-Guardrail.apk
 2f9685c8fa4472a1ff18bb6cf65858adf9301e49439e3e9609900cbc4f17a0cc  KEO-UDVI-EBP-Guardrail-0.1.2.apk
 00ae6c3d75b62a8beee97371b58823febd5ae6702c156a4394ee36c2abf0be11  KEO-Guardrail-Windows-x64-0.1.2.exe
+5c7bcfe39cdda4ff06b50152f70c7acf9d8e9820b11321b0dbec1353b9f413ef  KEO-UDVI-EBP-Guardrail-0.2.0.apk
+d9324494208a8bfd88695f4256db5c9761f0bfb6ae92a35695a826186c36b2f1  KEO-Guardrail-Windows-x64-0.2.0.exe
