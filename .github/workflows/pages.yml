@@ -58,7 +58,7 @@ jobs:
             --output "$response_file" --write-out '%{http_code}' \
             --request POST 'https://api.indexnow.org/indexnow' \
             --header 'Content-Type: application/json; charset=utf-8' \
-            --data "{\"host\":\"av974.github.io\",\"key\":\"${KEY}\",\"keyLocation\":\"${KEY_LOCATION}\",\"urlList\":[\"https://av974.github.io/Keo-udvi-ebp-site/\",\"https://av974.github.io/Keo-udvi-ebp-site/assistant.html\",\"https://av974.github.io/Keo-udvi-ebp-site/media/\"]}")"
+            --data "{\"host\":\"av974.github.io\",\"key\":\"${KEY}\",\"keyLocation\":\"${KEY_LOCATION}\",\"urlList\":[\"https://av974.github.io/Keo-udvi-ebp-site/\",\"https://av974.github.io/Keo-udvi-ebp-site/assistant.html\",\"https://av974.github.io/Keo-udvi-ebp-site/media/\",\"https://av974.github.io/Keo-udvi-ebp-site/guardrail/\",\"https://av974.github.io/Keo-udvi-ebp-site/installer/\"]}")"
           echo "IndexNow HTTP status: $http_code"
           cat "$response_file"
           case "$http_code" in
