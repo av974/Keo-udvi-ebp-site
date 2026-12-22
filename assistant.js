@@ -18,7 +18,7 @@ const SELECTION = {
 };
 
 const URGENCE_RE =
-  /suicid|me tuer|se tuer|en finir|mourir|envie de vivre|idees noires|me faire du mal|automutil|danger|violen|frapp|overdose|agress|menace|\bviol(e|er|ee|s)?\b|\barme\b|\bsang\b/;
+  /^\/505\b|suicid|me tuer|se tuer|en finir|mourir|envie de vivre|idees noires|me faire du mal|automutil|danger|violen|frapp|overdose|agress|menace|\bviol(e|er|ee|s)?\b|\barme\b|\bsang\b/;
 
 const norm = (s) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "'");
@@ -140,6 +140,7 @@ $("#recherche").addEventListener("input", (ev) => {
   const q = norm(ev.target.value.trim());
   const zone = $("#resultats");
   if (!q || !DATA) { zone.replaceChildren(); return; }
+  if (/^\/505\b/.test(q)) { zone.replaceChildren(carteSection("8.3"), ...fichesParIds(SELECTION.urgence._)); return; }
   const trouvees = DATA.fiches.filter((f) => norm(`${f.id} ${f.title} ${f.command}`).includes(q));
   if (!trouvees.length) {
     const p = document.createElement("p");
