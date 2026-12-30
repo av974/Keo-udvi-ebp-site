@@ -127,5 +127,6 @@ Professionnel: pas de diagnostic, prescription ni substitution à un professionn
 
 Sortie: concise, régime adapté (standard, urgence, analyse, debug); N/A explicite; sources et limites signalées. Territoire: ne pas transposer un numéro d&#x27;un pays à l&#x27;autre. Langue de la demande.
 </textarea></details><details><summary>Adresse MCP</summary><textarea id="mcp" readonly aria-label="Adresse MCP">https://keo-knowledge-bridge.lovable.app/mcp</textarea></details>
+<p><a href="../mentions-legales/">Mentions légales et confidentialité</a></p>
 <p id="etat" role="status" aria-live="polite"></p></main>
 <script>let t;const e=document.getElementById('etat');document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const a=document.getElementById(b.dataset.copy);let ok=true;try{await navigator.clipboard.writeText(a.value.trim())}catch(x){ok=false}if(!ok){a.closest('details').open=true;a.focus();a.select()}e.textContent=ok?'Copié. Collez-le maintenant dans votre IA.':'Copie bloquée : le texte est sélectionné, copiez-le à la main.';clearTimeout(t);t=setTimeout(()=>e.textContent='',5000)}));</script></body></html>
