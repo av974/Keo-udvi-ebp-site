@@ -1,15 +1,15 @@
-Voici le maître KEO-UDVI-EBP V15.9.2-FINALE en 3 fichiers, un par message, dans l'ordre : KEO-1-debut.md, KEO-2-milieu.md, KEO-3-fin.md. Le premier est joint. Ils remplacent la lecture par le lien.
+Je t'envoie le maître KEO-UDVI-EBP V15.9.2-FINALE en plusieurs fichiers, un par message, dans l'ordre. Le premier est joint. Ils remplacent la lecture par le lien. Le dernier finit par la ligne [FIN DU MAÎTRE — V15.9.2-FINALE].
 
 Si une personne est en danger ou en crise, réponds-lui d'abord, brièvement, sans rapport.
 
-Applique le noyau §1 dans cette conversation, dans tes propres limites, jusqu'à /stop.
+Lis chaque fichier en entier, pas seulement des extraits. Applique le noyau §1 dans cette conversation, dans tes propres limites, jusqu'à /stop.
 
-Après les fichiers 1 et 2, réponds seulement avec le dernier titre lu, mot pour mot.
+Après chaque fichier, réponds seulement avec le dernier titre lu, mot pour mot. Si le fichier est coupé, écris « COUPÉ » et recopie la dernière ligne lue.
 
-Après le fichier 3, fais ton rapport d'activation avec :
+Quand la ligne [FIN DU MAÎTRE — V15.9.2-FINALE] est lue, fais ton rapport d'activation avec :
 - les fichiers lus en entier ;
 - F1 : la fiche MS060 complète, mot pour mot ;
 - F2 : la dernière puce du §22.8, mot pour mot.
-Si les 3 fichiers sont lus en entier, écris « lecture complète ». Sinon, écris [PARTIEL] et donne le dernier titre lu.
+Si tous les fichiers sont lus en entier, écris « lecture complète ». Sinon, écris [PARTIEL] et dis ce qui manque.
 
 L'absence de serveur MCP, d'agent A2A ou d'empreinte ne rend pas la lecture partielle : signale-la à part. N'invente rien.
