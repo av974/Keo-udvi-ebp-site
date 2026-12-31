@@ -4,7 +4,7 @@ Site de présentation de la méthode KEO-UDVI-EBP : https://av974.github.io/Keo-
 
 - Présentation de la méthode : `index.html`
 - Installation et prompt d'activation : `installer/`
-- Document maître en 3 fichiers, pour les IA qui coupent les longs textes : `installer/parties/`
+- Document maître en 3 ou 5 fichiers (MD, TXT et PDF), pour les IA qui coupent les longs textes : `installer/parties/`
 - Téléchargement de l'application KEO Guardrail : `guardrail/`
 - Détails techniques du site : [`SITE-README.md`](SITE-README.md)
 
