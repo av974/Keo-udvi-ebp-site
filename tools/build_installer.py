@@ -22,6 +22,8 @@ A=[
 ('Notion AI',["Agent personnalisé : collez le texte KEO dans Instructions.","Un administrateur active d’abord « Enable custom MCP servers » dans Settings → Connections → Manage.","Dans les réglages de l’agent : Tools and Access → Add connection → Custom MCP server. Collez l’adresse MCP."],"Offres Business et Enterprise seulement.",[('https://www.notion.com/help/mcp-connections-for-custom-agents','connecteur'),('https://www.notion.com/help/custom-agents','agents')],'V'),
 ('Microsoft Copilot',["Instructions : Copilot Chat → … → Chat settings → Personalization → Custom instructions → Edit instructions → Save.","Connecteur, dans Copilot Studio seulement : Tools → Add a tool → New tool → Model Context Protocol. Collez l’adresse MCP."],"Les instructions sont décrites pour un compte Microsoft 365. Rien d’officiel trouvé pour l’application Copilot grand public.",[('https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you','instructions'),('https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent','connecteur')],'V'),
 ('Gemini',["Instructions, sur Android : Menu → photo de profil → Personal Intelligence → Instructions for Gemini. Collez le texte KEO.","Connecteur : gemini.google.com sur ordinateur → Paramètres → Connected Apps → Custom apps. Collez l’adresse MCP."],"Les instructions sont ouvertes à tous. Le connecteur est réservé aux personnes de 18 ans ou plus, aux États-Unis, en anglais : il n’est pas prévu en France ni à La Réunion. Sans abonnement, Google annonce une lecture de 32 000 jetons, moins que le document KEO entier selon notre estimation : l’IA peut en oublier une partie.",[('https://support.google.com/gemini/answer/16598625?hl=en','instructions'),('https://support.google.com/gemini/answer/17209137?hl=en','connecteur'),('https://support.google.com/gemini/answer/16275805?hl=en','limites')],'V'),
+('Vibe Code (Mistral)',["Connecteur : dans config.toml, ajoutez une section [[mcp_servers]] avec trois lignes : name = \"keo\", transport = \"streamable-http\" et url = \"https://keo-fiches.vercel.app/mcp\".","Compétence : placez le dossier KEO dans ~/.vibe/skills/."],"Pour ordinateur, en ligne de commande.",[('https://docs.mistral.ai/vibe/code/cli/mcp-servers','connecteur'),('https://docs.mistral.ai/vibe/code/cli/skills','compétences')],'V'),
+('MiniMax Code',["Connecteur : gestion des extensions → MCP Servers → ajoutez un serveur. Collez l’adresse MCP et testez-la."],"Le réglage reste sur l’appareil utilisé.",[('https://agent.minimax.io/docs/code/agents/mcp','connecteur')],'E'),
 ]
 B=[
 ('Proton Lumo',["Compétence : Personnaliser → Compétences → Ajouter → importer une compétence. Choisissez le fichier ZIP.","Instructions : Paramètres → Personnalisation → « Comment Lumo doit-il se comporter ? ». Collez le texte KEO, ou le texte court s’il est refusé, puis Enregistrer."],"Un compte Proton est nécessaire. Les anciens « Lumos personnalisés » sont devenus des compétences. Le ZIP KEO respecte les limites annoncées, mais son import n’a pas encore été essayé.",[('https://proton.me/fr/support/lumo-skills','compétences'),('https://proton.me/support/lumo-personalization','personnalisation')],'V'),
@@ -36,12 +38,15 @@ B=[
 ('Accio Work',["Créez un agent et collez le texte KEO dans ses instructions."],"",[('https://www.accio.com/work/doc?slug=create-agent-guide','création d’un agent')],'E'),
 ('Luzia',["Create your Bestie : collez le texte court dans la personnalité."],"Longueur acceptée non publiée.",[('https://chat.luzia.com/en/characters','personnages')],'E'),
 ('Venice AI',["Réglages du chat → System Prompt : collez le texte KEO."],"Les pages de Venice se contredisent : cette fonction peut demander l’offre Pro.",[('https://venice.ai/features','fonctions')],'V'),
+('Saanora',["Créez un projet et collez le texte KEO dans ses instructions. Ajoutez le document KEO en PDF dans les fichiers du projet."],"L’IA ne reçoit qu’une quantité limitée de texte par document ; la limite exacte n’est pas publiée dans ce que nous avons trouvé.",[('https://saanora.com/blog/saanora-projects','projets'),('https://saanora.com/blog/how-mark-reads-your-files','fichiers')],'E'),
 ]
 C=[
 ('Duck.ai',"Offre gratuite : PDF de 15 pages au plus, avec certains modèles seulement. Prenez les 5 PDF courts.",[('https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/duck-ai/does-duckai-support-file-uploads','fichiers')],'V'),
 ('DeepSeek',"Aucune aide officielle trouvée sur des instructions permanentes ou un connecteur. Les 3 fichiers en TXT ont donné une lecture complète le 31/12/2026.",[],'N'),
+('Zapia',"Accepte les PDF et les fichiers texte, et plusieurs fichiers par message. Aucun réglage d’instructions permanentes trouvé.",[('https://apps.apple.com/us/app/zapia-personal-ai-assistant/id6470821480','fiche de l’application')],'E'),
+('DeepAI',"Sa page n’annonce que des images en pièce jointe : collez les textes au lieu de joindre les fichiers.",[('https://deepai.org/chat','discussion')],'E'),
 ]
-D=['Qwen','Skywork','Alice AI','Meta AI','DeepAI','Zapia','Saanora','Teti','Agnes','Ask Me','Clever AI','Canva','MiniMax Code','Stein AI','Vibe Code']
+D=['Qwen','Skywork','Alice AI','Meta AI','Teti','Agnes','Ask Me','Clever AI','Canva','Stein AI']
 NIV={'V':'Vérifié : pages officielles lues le '+DATE,'E':'Repéré : page officielle trouvée le '+DATE+', mais pas ouverte directement','N':'Non confirmé : aucune source officielle trouvée le '+DATE}
 def btn(k,l): return f'<button type="button" class="btn" data-copy="{k}">{l}</button>'
 def preuve(src,niv):
@@ -51,8 +56,8 @@ def fiche(e,m):
     n,s,r,src,niv=e
     x=''.join(f'<li>{escape(i)}</li>' for i in s)
     b=btn('bloc','Copier le texte KEO')+(btn('court','Copier le texte court') if n in('ChatGPT','Proton Lumo','Luzia','Leo AI (Brave)') else '')+(btn('mcp','Copier l’adresse MCP') if m else '')
-    if n in('Claude','Dola','Manus','Proton Lumo'): b+=f'<a class="btn alt" href="{SKILL}">Télécharger la compétence KEO (ZIP)</a>'
-    if n.startswith('Gemini Notebook') or n in('Poe','Kimi'): b+='<a class="btn alt" href="parties/KEO-complet.pdf" download>Télécharger le document KEO (PDF)</a>'
+    if n in('Claude','Dola','Manus','Proton Lumo','Vibe Code (Mistral)'): b+=f'<a class="btn alt" href="{SKILL}">Télécharger la compétence KEO (ZIP)</a>'
+    if n.startswith('Gemini Notebook') or n in('Poe','Kimi','Saanora'): b+='<a class="btn alt" href="parties/KEO-complet.pdf" download>Télécharger le document KEO (PDF)</a>'
     q=(f'<p>{escape(r)}</p>' if r else '')+preuve(src,niv)
     return f'<details><summary>{escape(n)}</summary><ol>{x}</ol>{b}{q}</details>'
 h=f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Installer KEO dans votre IA</title><meta name="description" content="Installer KEO-UDVI-EBP V15.9.2 dans ChatGPT, Claude, Gemini, Perplexity, Grok, Mistral, Kagi, Lumo et d’autres IA.">
