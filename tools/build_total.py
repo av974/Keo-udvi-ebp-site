@@ -43,10 +43,14 @@ def texte(s):
 def fiche(n,et,note,src,niv):
     et=[texte(x) for x in et]
     pre=PRE.get(n,[]); multi=any(x.startswith((T3,T5)) and 'si la' not in x for x in pre); tout=' '.join(et)+note
+    vk={k for k,_ in g['VU'].get(n,[])}
+    if 'C' in vk and COMP not in pre and n not in('Claude','ChatGPT Codex'): pre=pre+[COMP]
     tx=['3-TEXTES-A-COLLER/'+('4-Message-pour-plusieurs-fichiers.txt' if multi else '1-Prompt-activation.txt')]
     for a,b in(('le texte 1','2-Texte-1_reglages'),('le texte 2','3-Texte-2_projet-ou-agent'),('texte essentiel','6-Texte-essentiel')):
         if a in tout: tx.append(f'3-TEXTES-A-COLLER/{b}.txt')
-    if 'document KEO' in tout and not any(x.startswith(DOC) for x in pre): tx.append(DOC+'.md')
+    if 'R' in vk and not any('reglages' in x for x in tx): tx.append('3-TEXTES-A-COLLER/2-Texte-1_reglages.txt')
+    if 'M' in vk: tx.append('3-TEXTES-A-COLLER/5-Message-pour-la-memoire.txt')
+    if ('document KEO' in tout or ('F' in vk and g['VOIE'][n] not in 'TQ')) and not any(x.startswith(DOC) for x in pre): tx.append(DOC+'.md')
     envoi=['Ouvrez une nouvelle conversation.']+(['Collez le message et joignez le premier fichier.','Attendez la réponse, puis envoyez le fichier suivant, un seul par message.'] if multi else ['Collez le prompt d’activation'+(', joignez le document KEO (keo-udvi-ebp)' if any(x.startswith(DOC) for x in pre) else '')+', et envoyez.'])
     l=[n.upper(),'='*len(n),'','À PRENDRE DANS CE ZIP',]+['- '+x for x in tx+pre]
     l+=['','POUR UNE CONVERSATION']+[f'{i}. {x}' for i,x in enumerate(envoi,1)]
@@ -54,6 +58,9 @@ def fiche(n,et,note,src,niv):
     if any('adresse MCP' in x for x in et): l+=['','Adresse MCP : '+MCP]
     if note: l+=['','À SAVOIR',note]
     if n in g['OFFRE']: l+=['','Gratuit : '+g['OFFRE'][n][0],'Payant : '+g['OFFRE'][n][1]]
+    v=[(k,d) for k,d in g['VU'].get(n,[]) if k not in g['OFF'].get(n,())]
+    if v: l+=['','FONCTIONS VUES DANS NOS CAMPAGNES','(selon les rapports et les réponses de l’IA ; chemin du menu non documenté)']+['- '+g['LIEU'][k][0]+f' : vu le {d}.'+(f" Cherchez {g['CHERCHER'][k]}. À mettre : {g['PARTS'][g['VOIE'][n]] if k=='F' and g['VOIE'][n] in 'TQ' else g['LIEU'][k][1]}." if k!='S' else ' Rien à installer : collez le prompt d’activation.') for k,d in v]
+    elif n in g['RIEN']: l+=['','FONCTIONS VUES DANS NOS CAMPAGNES',g['RIEN'][n]]
     l+=['','DANS NOS ESSAIS','Dernière campagne : '+g['ESSAI'][n]]+[f'{d} : {x}.' for d,x in g['AVANT'][n]]+['','SOURCE',(g['NIV'][niv] if niv else 'Aucune étape officielle confirmée')+'.']+[f'- {t} : {u}' for u,t in src]
     return '\n'.join(l)+'\n'
 FI=[(e[0],fiche(*e)) for e in g['A']+g['B']]+[(n,fiche(n,[],t,x,v)) for n,t,x,v in g['C']]+[(n,fiche(n,[],'',[],'')) for n in g['D']]

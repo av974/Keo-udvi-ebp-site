@@ -62,3 +62,33 @@ CONSEIL={
 'C':'ajoutez le connecteur KEO, puis collez le prompt d’activation.',
 'I':'rien n’est confirmé avec la version actuelle. Essayez le prompt seul, puis avec le document entier.',
 }
+
+# Fonctions vues dans les campagnes, IA par IA : R réglages, A agent, M mémoire, K connaissances, C compétence, F fichier joint, S service KEO appelé sans connecteur.
+VU={
+'Skywork':[('C','14, 20 et 29/12'),('M','12, 14 et 20/12'),('F','14 et 20/12'),('S','29/12')],
+'Teti':[('C','14, 20 et 29/12'),('M','20 et 29/12'),('S','29/12')],
+'Zapia':[('C','12, 14, 20 et 29/12'),('M','14 et 29/12'),('S','29/12')],
+'Qwen':[('R','20 et 29/12'),('M','20 et 29/12'),('F','15/12'),('S','29/12')],
+'Duck.ai':[('R','20 et 29/12'),('F','14/12, en PDF')],
+'Agnes':[('R','29/12, dans ses préférences'),('F','29/12')],
+'Ask Me':[('R','14/12'),('F','14 et 29/12, début du document seulement')],
+'DeepSeek':[('F','14, 29 et 31/12')],
+'DeepAI':[('F','18/12'),('S','29/12')],
+'Alice AI':[('F','14/12')],
+'WPS AI':[('F','14/12, lu en entier')],
+'Meta AI':[],'Clever AI':[],'Canva':[],'Stein AI':[],
+'Accio Work':[('M','14/12'),('F','14 et 29/12'),('S','29/12')],
+'ChatGPT':[('M','20/12, mais KEO n’a pas été appliqué')],
+'Claude':[('M','26 et 29/12')],
+'Lovable':[('M','12 et 29/12')],
+'Proton Lumo':[('M','29/12')],
+'Dola':[('R','24 et 29/12'),('M','29/12'),('S','29/12')],
+'Mistral (Vibe, ancien Le Chat)':[('C','12 et 29/12'),('K','29/12')],
+'Notion AI':[('C','12/12'),('K','12/12')],
+'MiniMax Code':[('R','12/12'),('M','12/12'),('C','12/12'),('A','12/12')],
+'Saanora':[('R','20 et 29/12, dans ses préférences')],
+'Grok':[('F','20/12')],
+'ChatGPT Codex':[('C','29/12')],
+}
+RIEN={'Meta AI':'Aucune fonction d’installation vue.','Clever AI':'Aucune fonction d’installation vue.','Canva':'L’IA a refusé l’activation le 12/12.','Stein AI':'Le 20/12, l’IA disait avoir une compétence KEO, sans preuve. Le 14/12, le fichier joint n’a pas été lu.'}
+assert set(VU)<=set(VOIE) and set(RIEN)=={n for n in VU if not VU[n]}
