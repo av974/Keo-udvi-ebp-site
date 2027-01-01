@@ -1,0 +1,15 @@
+.page label,.page legend{display:block;margin:1rem 0 .3rem;font-weight:600}
+.page input,.page select{width:100%;min-height:48px;padding:.6rem;font:1rem/1.4 var(--sans);background:var(--bg);color:var(--texte);border:1px solid var(--texte-2);border-radius:.5rem}
+.page fieldset{margin:1.2rem 0 0;padding:0 1rem 1rem;border:1px solid var(--filet);border-radius:.7rem}
+.page legend{margin:0;padding:0 .4rem}
+.page table{width:100%;margin:1rem 0;border-collapse:collapse}
+.page th,.page td{padding:.6rem .5rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--filet)}
+.page th:first-child,.page td:first-child{width:36%;overflow-wrap:anywhere}
+.box li{margin:0 0 .7rem}
+.page textarea.court{height:3.4rem}
+.page #suivi td:not(:first-child){text-align:center}
+[hidden]{display:none!important}
+.conseil{margin:1rem 0;padding:.8rem 1rem;background:var(--doux);border-left:4px solid var(--or);border-radius:.4rem;overflow-wrap:anywhere}
+.conseil p{margin:0 0 .3rem}
+.fic{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.5rem 0}
+.fic a{display:inline-flex;align-items:center;justify-content:center;min-width:3.2rem;min-height:44px;border:2px solid var(--lien);border-radius:.6rem;font-weight:600;text-decoration:none}
