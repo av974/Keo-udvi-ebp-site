@@ -41,7 +41,8 @@ def texte(s):
     k,v=s.split('|',1); l,q=g['LIEU'][k]
     return (f'{l} : ' if l else '')+v+(f' À mettre : {q}.' if q and not v.startswith('Dans le terminal') else '')
 def fiche(n,et,note,src,niv):
-    et=[texte(x) for x in et]
+    et=[texte(x) for x in g['tri'](n,et)]
+    if g['VOIE'][n] in 'TQ': et=[x.replace('le document KEO','les fichiers KEO du dossier 4') if x.startswith('Projet') else x for x in et]
     pre=PRE.get(n,[]); multi=any(x.startswith((T3,T5)) and 'si la' not in x for x in pre); tout=' '.join(et)+note
     vk={k for k,_ in g['VU'].get(n,[])}
     if 'C' in vk and COMP not in pre and n not in('Claude','ChatGPT Codex'): pre=pre+[COMP]
@@ -54,7 +55,7 @@ def fiche(n,et,note,src,niv):
     envoi=['Ouvrez une nouvelle conversation.']+(['Collez le message et joignez le premier fichier.','Attendez la réponse, puis envoyez le fichier suivant, un seul par message.'] if multi else ['Collez le prompt d’activation'+(', joignez le document KEO (keo-udvi-ebp)' if any(x.startswith(DOC) for x in pre) else '')+', et envoyez.'])
     l=[n.upper(),'='*len(n),'','À PRENDRE DANS CE ZIP',]+['- '+x for x in tx+pre]
     l+=['','POUR UNE CONVERSATION']+[f'{i}. {x}' for i,x in enumerate(envoi,1)]
-    if et: l+=['','POUR GARDER KEO (choisissez un endroit, pas besoin de tous)' if len(et)>1 and n!='Claude Code' else 'POUR L’INSTALLER']+[f'{i}. {x}' for i,x in enumerate(et,1)]
+    if et: l+=['','POUR GARDER KEO (commencez par le numéro 1, pas besoin de tous)' if len(et)>1 and n!='Claude Code' else 'POUR L’INSTALLER']+[f'{i}. {x}' for i,x in enumerate(et,1)]
     if any('adresse MCP' in x for x in et): l+=['','Adresse MCP : '+MCP]
     if note: l+=['','À SAVOIR',note]
     if n in g['OFFRE']: l+=['','Gratuit : '+g['OFFRE'][n][0],'Payant : '+g['OFFRE'][n][1]]
@@ -98,7 +99,7 @@ LES {len(FI)} IA
 '''+'\n'.join('- '+n for n,_ in FI)+'''
 
 À SAVOIR
-Fiches du 31/12/2026. Les menus des IA changent souvent. Version à jour : https://av974.github.io/Keo-udvi-ebp-site/installer/
+Fiches du 01/01/2027. Les menus des IA changent souvent. Version à jour : https://av974.github.io/Keo-udvi-ebp-site/installer/
 KEO est un projet indépendant, sans validation clinique. Il ne remplace pas un professionnel et n'est pas un service d'urgence.
 En cas de détresse ou de danger, appelez directement les secours de votre pays.
 Ne mettez aucune donnée personnelle ou de santé dans une IA.
