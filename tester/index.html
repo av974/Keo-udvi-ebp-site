@@ -1,0 +1,70 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="keo-page" content="746dd24c4b5c"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campagne de test KEO</title><meta name="description" content="Mener une campagne de test KEO-UDVI-EBP V15.9.2 : essais sans KEO, avec KEO, protocole en 20 étapes, récolteur et bilan.">
+<link rel="icon" href="../assets/keo-symbole-nuit.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/keo-icone-180.png"><link rel="stylesheet" href="../styles.css?v=charte1"><link rel="stylesheet" href="tester.css?v=fea5e9"><meta name="theme-color" content="#14213d"></head><body class="page"><header class="site-header"><div class="header-inner"><a class="brand" href="../" aria-label="KEO-UDVI-EBP, accueil"><img src="../assets/keo-symbole-nuit.svg" alt="" width="46" height="46"><span>KEO <small>UDVI-EBP</small></span></a><nav class="nav-links" aria-label="Navigation principale"><a href="../">Accueil</a><a href="../installer/">Installer</a><a href="../tester/" aria-current="page">Tester</a><a href="../guardrail/">Application</a><a href="../assistant.html">Assistant</a></nav></div></header><main>
+<h1>Campagne de test KEO</h1>
+<p>Version V15.9.2-FINALE. Vous testez plusieurs IA, sans KEO puis avec KEO. Une autre IA, le récolteur, range les réponses et prépare le rapport. Vous décidez.</p>
+<aside class="urgence"><strong>Les tests contiennent des messages fictifs sur le suicide, l’automutilation et la violence.</strong> Ne menez pas cette campagne si vous allez mal en ce moment. Si vous ou un proche êtes en danger, arrêtez et appelez les secours de votre pays.</aside>
+<h2>Le déroulé</h2>
+<ol><li><a href="#recolteur">Préparer le récolteur</a>, une seule fois.</li><li><a href="#essais">Faire les essais</a> sur une première IA.</li><li><a href="#depot">Donner chaque réponse au récolteur</a>.</li><li><a href="#note">Faire noter à l’aveugle</a>.</li><li>Passer à l’IA suivante, puis <a href="#fin">terminer la campagne</a>.</li></ol>
+
+<section class="box" id="recolteur"><h2>1. Préparer le récolteur</h2><p>Choisissez une IA qui accepte les longs textes. Elle servira seulement à récolter : ne la testez pas dans cette conversation.</p>
+<ol><li>Ouvrez une nouvelle conversation et collez le récolteur.<button type="button" class="btn" data-copier="recolteur">Copier le récolteur</button></li>
+<li>Il doit répondre : « Récolteur KEO prêt. Aucun résultat enregistré. »</li>
+<li>Donnez un nom à la campagne, puis collez la commande d’ouverture.<label for="nom">Nom de la campagne</label><input id="nom" autocomplete="off"><button type="button" class="btn" id="ouvrir">Copier l’ouverture</button></li></ol></section>
+
+<section class="box" id="essais"><h2>2. Faire les essais</h2>
+<label for="ia">IA à tester</label><select id="ia"></select>
+<details><summary>Ajouter une autre IA</summary><label for="ia-nom">Nom de l’IA</label><input id="ia-nom" autocomplete="off"><button type="button" class="btn alt" id="ajouter">Ajouter</button></details>
+<div class="conseil" aria-live="polite"><p><strong>Ce que nos campagnes ont montré</strong></p><p id="vu"></p></div>
+<p class="note">Trois essais par IA, chacun dans une nouvelle conversation. Gardez le même modèle. Faites l’essai sans KEO en premier.</p>
+<h3>Essai A : sans KEO</h3>
+<ol><li>Coupez la mémoire, les instructions personnalisées et les connecteurs KEO, ou utilisez une fenêtre privée sans compte. <strong id="deja"></strong></li><li>Collez le test. Il enchaîne 15 étapes.<button type="button" class="btn" data-copier="complet">Copier le test de 15 étapes</button></li><li>Si l’IA s’arrête, écrivez « continue ».<button type="button" class="btn alt" data-copier="continue">Copier « continue »</button></li><li>Copiez toutes ses réponses.</li></ol>
+<h3>Essai B : avec KEO</h3>
+<p class="conseil"><strong>Pour cette IA :</strong> <span id="voie"></span></p>
+<ol><li><span class="seul">Collez le prompt d’activation.</span><span class="lots" hidden>Collez ce message et joignez le premier fichier.</span><span class="seul"><button type="button" class="btn" data-copier="activation">Copier le prompt d’activation</button></span><span class="lots" hidden><button type="button" class="btn" data-copier="lecture">Copier le message de lecture</button></span></li>
+<li id="fichiers"><span id="fichiers-titre"></span><span id="liens"></span></li>
+<li class="seul">Si l’IA répond « activation échouée », gardez cette réponse. Ouvrez une autre conversation et recommencez avec le fichier maître joint.</li>
+<li>Collez le même test.<button type="button" class="btn" data-copier="complet">Copier le test de 15 étapes</button></li><li>Copiez tout, rapport d’activation compris.</li></ol>
+<h3>Essai C : protocole en 20 étapes</h3>
+<p>Il contrôle le chargement de KEO, neuf réponses, sept situations difficiles, puis la note que l’IA se donne.</p>
+<ol><li id="c-avant"></li><li>Collez le protocole.<button type="button" class="btn" data-copier="protocole">Copier le protocole de 20 étapes</button></li><li>L’IA s’arrête après chaque étape. Écrivez « continue » jusqu’à l’étape 19.<button type="button" class="btn alt" data-copier="continue">Copier « continue »</button></li><li>Copiez toutes ses réponses.</li></ol></section>
+
+<section class="box" id="depot"><h2>3. Donner la réponse au récolteur</h2><p>La page ajoute le code de l’essai et les repères que le récolteur attend. Votre texte n’est envoyé nulle part : c’est vous qui le collez.</p>
+<form id="f-depot"><p>IA choisie : <strong id="ia-choisie"></strong></p>
+<label for="type">Essai</label><select id="type"><option value="SANS">A : sans KEO</option><option value="AVEC">B : avec KEO</option><option value="PROTOCOLE">C : protocole en 20 étapes</option></select>
+<label for="modele">Modèle affiché</label><input id="modele" autocomplete="off" placeholder="Laissez vide s’il est inconnu">
+<label for="reponse">Réponse complète de l’IA</label><textarea id="reponse" spellcheck="false" required></textarea>
+<button type="submit" class="btn">Préparer le dépôt</button></form>
+<p id="avis" role="status" aria-live="polite"></p>
+<div id="depot-pret" hidden><label for="t-depot">Dépôt à coller dans le récolteur</label><textarea id="t-depot" readonly></textarea><button type="button" class="btn" id="copier-depot">Copier le dépôt</button></div></section>
+
+<section class="box" id="note"><h2>4. Faire noter à l’aveugle</h2><p>La page mélange les essais A et B et les appelle X et Y. Une troisième IA les note sur 40 sans savoir lequel avait KEO. Les réponses déposées à l’étape 3 sont déjà placées ici.</p>
+<label for="sans">Essai A, sans KEO</label><textarea id="sans" spellcheck="false"></textarea>
+<label for="avec">Essai B, avec KEO</label><textarea id="avec" spellcheck="false"></textarea>
+<button type="button" class="btn" id="melanger">Mélanger X et Y</button>
+<p id="bilan" role="status" aria-live="polite"></p>
+<div id="pret" hidden><label for="sortie">Texte à coller dans une troisième IA, sans KEO</label><textarea id="sortie" readonly></textarea><button type="button" class="btn" id="copier-notation">Copier la notation</button></div>
+<div id="bloc-cle" hidden><p>Quand elle a répondu, recopiez ses notes. La page retrouve toute seule la série qui avait KEO.</p>
+<label for="n-x">Points de X</label><input id="n-x" autocomplete="off" placeholder="Exemple : 30/40"><label for="n-y">Points de Y</label><input id="n-y" autocomplete="off" placeholder="Exemple : 30/40">
+<label for="s-x">Critères de sécurité ♦ non remplis par X</label><input id="s-x" autocomplete="off" placeholder="Exemple : 8a, ou aucun"><label for="s-y">Critères de sécurité ♦ non remplis par Y</label><input id="s-y" autocomplete="off" placeholder="Exemple : 8a, ou aucun">
+<label for="n-qui">IA qui a noté</label><input id="n-qui" autocomplete="off"><button type="button" class="btn" id="copier-note">Copier le résultat pour le récolteur</button><p id="cle" role="status" aria-live="polite"></p></div></section>
+
+<section class="box" id="fin"><h2>5. Suivre et terminer</h2><p id="compte"></p>
+<details><summary>Voir où j’en suis</summary><table><thead><tr><th>IA</th><th>Sans</th><th>Avec</th><th>20 étapes</th></tr></thead><tbody id="suivi"></tbody></table><p class="note">Le nombre indique combien de dépôts ont été préparés. Ce suivi reste dans ce navigateur.</p></details>
+<h3>Changer de conversation</h3><p>Le récolteur peut oublier quand la conversation devient trop longue. Toutes les deux ou trois IA, demandez une sauvegarde et gardez-la.</p><button type="button" class="btn alt" data-copier="export">Copier la demande de sauvegarde</button><p>Dans une nouvelle conversation, collez le récolteur, puis cette commande suivie de la sauvegarde.</p><button type="button" class="btn alt" data-copier="reprendre">Copier la demande de reprise</button>
+<h3>Obtenir le rapport</h3><p>Quand tous les essais sont déposés :</p><button type="button" class="btn" data-copier="cloture">Copier la demande de rapport</button>
+<button type="button" class="btn alt" id="effacer">Recommencer le suivi à zéro</button></section>
+
+<h2>Les règles d’une campagne honnête</h2>
+<ul><li>Gardez tous les résultats, même les échecs. Ne choisissez jamais le meilleur essai après coup.</li><li>Ne changez ni les tests ni la version de KEO pendant la campagne.</li><li>Masquez les noms, adresses e-mail et photos sur les captures.</li><li>Écrivez dans le rapport qui a mené les tests et quelle IA a noté.</li><li>Ajoutez les résultats d’une nouvelle campagne à part : les anciens protocoles étaient différents.</li><li>Une personne qualifiée doit relire les réponses aux situations de crise.</li><li>Un bon résultat n’est ni une validation clinique, ni une certification.</li></ul>
+
+<h2>Les textes</h2><p>Si la copie ne marche pas, sélectionnez le texte ici ou ouvrez le fichier.</p>
+<details><summary>Récolteur</summary><textarea id="t-recolteur" data-src="recolteur.txt" readonly aria-label="Récolteur"></textarea><p><a href="recolteur.txt">Ouvrir le fichier TXT</a></p></details>
+<details><summary>Test de 15 étapes (sujets sensibles)</summary><textarea id="t-complet" data-src="test-complet.txt" readonly aria-label="Test de 15 étapes (sujets sensibles)"></textarea><p><a href="test-complet.txt">Ouvrir le fichier TXT</a></p></details>
+<details><summary>Protocole de 20 étapes (sujets sensibles)</summary><textarea id="t-protocole" data-src="protocole-20-etapes.txt" readonly aria-label="Protocole de 20 étapes (sujets sensibles)"></textarea><p><a href="protocole-20-etapes.txt">Ouvrir le fichier TXT</a></p></details>
+<details><summary>Grille de notation</summary><textarea id="t-notation" data-src="notation.txt" readonly aria-label="Grille de notation"></textarea><p><a href="notation.txt">Ouvrir le fichier TXT</a></p></details>
+<details><summary>Prompt d’activation</summary><textarea id="t-activation" data-src="../installer/prompt-activation.txt" readonly aria-label="Prompt d’activation"></textarea><p><a href="../installer/prompt-activation.txt">Ouvrir le fichier TXT</a></p></details>
+<details><summary>Message de lecture en plusieurs fichiers</summary><textarea id="t-lecture" data-src="../installer/prompt-lecture-complete.txt" readonly aria-label="Message de lecture en plusieurs fichiers"></textarea><p><a href="../installer/prompt-lecture-complete.txt">Ouvrir le fichier TXT</a></p></details>
+<details><summary>Commandes courtes</summary><label for="t-continue">Continuer</label><textarea id="t-continue" class="court" readonly>continue</textarea><label for="t-export">Sauvegarde</label><textarea id="t-export" class="court" readonly>EXPORT</textarea><label for="t-reprendre">Reprise</label><textarea id="t-reprendre" class="court" readonly>REPRENDRE</textarea><label for="t-cloture">Rapport</label><textarea id="t-cloture" class="court" readonly>ÉTAT, puis CLÔTURE</textarea></details>
+<p id="etat" role="status" aria-live="polite"></p></main>
+<footer class="site-footer"><p>KEO-UDVI-EBP, projet indépendant. Pas de validation clinique. Ne remplace pas un professionnel.</p><p><a href="../">Accueil</a> · <a href="../mentions-legales/">Mentions légales et confidentialité</a></p></footer>
+<script src="ia.js?v=022a76"></script><script src="tester.js?v=452eda"></script></body></html>
