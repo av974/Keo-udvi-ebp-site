@@ -8,10 +8,11 @@ C='2-COMPETENCES-ET-PLUGINS/'
 COMP,GEM,PLUG,PMCP=(C+x for x in('Competence-KEO.zip','Competence-KEO_Gemini-et-Perplexity.zip','Plugin-KEO-complet_Claude.zip','Plugin-KEO-MCP_ChatGPT-et-Codex.zip'))
 f={}
 for e in('md','txt','pdf'): f[f'1-PROMPT-MAITRE/keo-udvi-ebp.{e}']=(R/f'parties/KEO-complet.{e}').read_bytes()
-for a,b in(('prompt-activation.txt','1-Prompt-activation.txt'),('instructions-keo.txt','2-Texte-KEO.txt'),('instructions-keo-court.txt','3-Texte-court.txt'),('prompt-lecture-complete.txt','4-Message-pour-plusieurs-fichiers.txt')): f['3-TEXTES-A-COLLER/'+b]=(R/a).read_bytes()
+for a,b in(('prompt-activation.txt','1-Prompt-activation.txt'),('textes/1-reglages.txt','2-Texte-1_reglages.txt'),('textes/2-projet-ou-agent.txt','3-Texte-2_projet-ou-agent.txt'),('prompt-lecture-complete.txt','4-Message-pour-plusieurs-fichiers.txt'),('textes/3-memoire.txt','5-Message-pour-la-memoire.txt'),('textes/4-essentiel.txt','6-Texte-essentiel.txt'),('textes/7-workflow.txt','7-Message-workflow.txt'),('textes/6-agent-systeme.txt','8-Texte-systeme-agent.txt')): f['3-TEXTES-A-COLLER/'+b]=(R/a).read_bytes()
 for a,b in(('keo-skill-competence-skills.zip',COMP),('keo-plugins-briques-plugins.zip',PLUG),('KEO-Plugin-MCP.zip',PMCP),('keo-agent-orchestration-workflows-agents.zip',C+'Agents-et-workflows.zip'),
  ('keo-custom-instructions-instructions-personnalisees.zip',C+'Instructions-personnalisees_36-plateformes.zip'),('keo-memoire-knowledge-connaissances.zip',C+'Connaissances.zip'),
  ('KEO-Kit-MCP.zip','5-CONNEXION-MCP-ET-A2A/Kit-MCP_ordinateur.zip'),('KEO-Local.mcpb','5-CONNEXION-MCP-ET-A2A/KEO-Local_Claude-Desktop.mcpb'),('KEO-UDVI-EBP_maitre-master.zip','1-PROMPT-MAITRE/Dossier-du-prompt-maitre.zip')): f[b]=(D/a).read_bytes()
+for x in sorted((R/'textes').glob('role-*')): f['3-TEXTES-A-COLLER/Roles-workflow/'+x.name]=x.read_bytes()
 f[GEM]=(R/'KEO-competence-gemini-perplexity.zip').read_bytes()
 for x in sorted((R/'parties').glob('KEO-[123]*')): f[f'4-DOCUMENT-EN-PLUSIEURS-FICHIERS/{"5" if re.match(r"KEO-[23][ab]",x.name) else "3"}-fichiers/{x.name}']=x.read_bytes()
 for x in sorted((R/'parties').glob('KEO-1-*')): f[f'4-DOCUMENT-EN-PLUSIEURS-FICHIERS/5-fichiers/{x.name}']=x.read_bytes()
@@ -32,26 +33,28 @@ N'envoyez aucune donnée personnelle ou de santé par MCP ou A2A.
 '''.encode()
 # Quel fichier de ce ZIP pour quelle IA
 DOC='1-PROMPT-MAITRE/keo-udvi-ebp'; T3='4-DOCUMENT-EN-PLUSIEURS-FICHIERS/3-fichiers/'; T5='4-DOCUMENT-EN-PLUSIEURS-FICHIERS/5-fichiers/'
-PRE={'Claude':[PLUG,'ou '+COMP],'ChatGPT':['3-TEXTES-A-COLLER/3-Texte-court.txt (offre gratuite)',PMCP+' (si le choix apparaît)'],'Gemini':[DOC+'.md',GEM],'Perplexity':[T3,GEM],
+PRE={'Claude':[PLUG,'ou '+COMP],'ChatGPT':[PMCP+' (si le choix apparaît)'],'Gemini':[DOC+'.md',GEM],'Perplexity':[T3,GEM],
 'Lovable':[COMP],'Manus':[COMP],'Proton Lumo':[DOC+'.md',COMP],'Accio Work':[COMP],'Dola':[COMP],'Vibe Code (Mistral)':[COMP+' (à décompresser)'],'Claude Code':[PLUG],'ChatGPT Codex':[PMCP],
 'Kagi Assistant':[DOC+'.md'],'Gemini Notebook (ancien NotebookLM)':[DOC+'.md'],'Saanora':[DOC+'.md'],'Agnes':[DOC+'.md'],'Leo AI (Brave)':[DOC+'.pdf'],'Poe':[DOC+'.pdf'],'Kimi':[DOC+'.pdf'],
 'DeepSeek':[T3+' (format TXT)'],'Ask Me':[T5],'Merlin':[T5],'Duck.ai':[T5+' (format PDF), si la lecture est partielle']}
-ETAPES={'Claude Code':['Dans le terminal : claude plugin marketplace add av974/Keo-udvi-ebp','Puis : claude plugin install keo-udvi-ebp@keo-udvi-ebp','Relancez Claude Code. Le plugin contient déjà la compétence et la connexion MCP.'],
-'ChatGPT Codex':['Dans le terminal : codex mcp add keo-udvi-ebp --url '+MCP,'Commande reprise du kit KEO, pas encore réessayée.']}
+def texte(s):
+    k,v=s.split('|',1); l,q=g['LIEU'][k]
+    return (f'{l} : ' if l else '')+v+(f' À mettre : {q}.' if q and not v.startswith('Dans le terminal') else '')
 def fiche(n,et,note,src,niv):
+    et=[texte(x) for x in et]
     pre=PRE.get(n,[]); multi=any(x.startswith((T3,T5)) and 'si la' not in x for x in pre); tout=' '.join(et)+note
     tx=['3-TEXTES-A-COLLER/'+('4-Message-pour-plusieurs-fichiers.txt' if multi else '1-Prompt-activation.txt')]
-    if 'texte KEO' in tout: tx.append('3-TEXTES-A-COLLER/2-Texte-KEO.txt')
-    if 'texte court' in tout and n!='ChatGPT': tx.append('3-TEXTES-A-COLLER/3-Texte-court.txt')
-    et=et or ETAPES.get(n) or []
+    for a,b in(('le texte 1','2-Texte-1_reglages'),('le texte 2','3-Texte-2_projet-ou-agent'),('texte essentiel','6-Texte-essentiel')):
+        if a in tout: tx.append(f'3-TEXTES-A-COLLER/{b}.txt')
+    if 'document KEO' in tout and not any(x.startswith(DOC) for x in pre): tx.append(DOC+'.md')
     envoi=['Ouvrez une nouvelle conversation.']+(['Collez le message et joignez le premier fichier.','Attendez la réponse, puis envoyez le fichier suivant, un seul par message.'] if multi else ['Collez le prompt d’activation'+(', joignez le document KEO (keo-udvi-ebp)' if any(x.startswith(DOC) for x in pre) else '')+', et envoyez.'])
     l=[n.upper(),'='*len(n),'','À PRENDRE DANS CE ZIP',]+['- '+x for x in tx+pre]
     l+=['','POUR UNE CONVERSATION']+[f'{i}. {x}' for i,x in enumerate(envoi,1)]
-    if et: l+=['','POUR L’INSTALLER']+[f'{i}. {x}' for i,x in enumerate(et,1)]
+    if et: l+=['','POUR GARDER KEO (choisissez un endroit, pas besoin de tous)' if len(et)>1 and n!='Claude Code' else 'POUR L’INSTALLER']+[f'{i}. {x}' for i,x in enumerate(et,1)]
     if any('adresse MCP' in x for x in et): l+=['','Adresse MCP : '+MCP]
     if note: l+=['','À SAVOIR',note]
     if n in g['OFFRE']: l+=['','Gratuit : '+g['OFFRE'][n][0],'Payant : '+g['OFFRE'][n][1]]
-    l+=['','DANS NOS ESSAIS',g['ESSAI'][n],'','SOURCE',(g['NIV'][niv] if niv else 'Aucune étape officielle confirmée')+'.']+[f'- {t} : {u}' for u,t in src]
+    l+=['','DANS NOS ESSAIS','Dernière campagne : '+g['ESSAI'][n]]+[f'{d} : {x}.' for d,x in g['AVANT'][n]]+['','SOURCE',(g['NIV'][niv] if niv else 'Aucune étape officielle confirmée')+'.']+[f'- {t} : {u}' for u,t in src]
     return '\n'.join(l)+'\n'
 FI=[(e[0],fiche(*e)) for e in g['A']+g['B']]+[(n,fiche(n,[],t,x,v)) for n,t,x,v in g['C']]+[(n,fiche(n,[],'',[],'')) for n in g['D']]
 FI.sort(key=lambda x:x[0].lower())
@@ -67,10 +70,19 @@ COMMENT FAIRE
 
 N'envoyez pas ce ZIP entier à une IA : aucune ne peut l'installer d'un coup.
 
+QUEL TEXTE, ET OÙ
+Réglages de l'IA : texte 1
+Projet, agent ou bot : texte 2, plus le document KEO
+Mémoire : message pour la mémoire
+Base de connaissances : le document KEO
+Compétence ou plugin : le ZIP, sans l'ouvrir
+Connecteur MCP : l'adresse du dossier 5
+Workflow : message workflow, ou un rôle par agent
+
 CE QU'IL CONTIENT
 1-PROMPT-MAITRE : le document KEO complet (MD, TXT, PDF) et son dossier
 2-COMPETENCES-ET-PLUGINS : compétence, plugins, agents, instructions, connaissances
-3-TEXTES-A-COLLER : prompt d'activation, texte KEO, texte court
+3-TEXTES-A-COLLER : prompt d'activation, texte 1, texte 2, mémoire, workflow et rôles
 4-DOCUMENT-EN-PLUSIEURS-FICHIERS : pour les IA qui coupent la lecture
 5-CONNEXION-MCP-ET-A2A : adresses et fichiers pour ordinateur
 6-FICHES-PAR-IA : une fiche par IA

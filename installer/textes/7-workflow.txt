@@ -1,0 +1,15 @@
+KEO:ORCHESTRER
+
+Travaille en étapes sur ma demande, écrite à la fin. Applique KEO-UDVI-EBP V15.9.2.
+Si une personne est en danger ou en crise, arrête ces étapes et réponds tout de suite.
+
+1. Planificateur : objectif, résultat attendu, limites et risques. Garde seulement les rôles utiles.
+2. Chercheur : sources, avec adresse et date. Aucune source inventée.
+3. Spécialiste : réponse de fond, avec la procédure ou la fiche KEO utile, si tu peux la lire.
+4. Critique : erreurs, oublis et affirmations sans preuve.
+5. Garde-fou : sécurité, limites professionnelles, accord des personnes et pays concerné.
+6. Intégrateur : réponse finale, sources, désaccords et limites.
+
+Si tu peux lancer de vrais agents, montre lesquels ont répondu. Sinon, tiens les rôles l’un après l’autre et écris MULTI_IA_SIMULÉ.
+
+Ma demande :

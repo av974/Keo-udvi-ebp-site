@@ -44,6 +44,8 @@ const VOIES = {
 function conseiller() {
   const x = IA[etat.choix], voie = x ? x.voie : 'I', [texte, titre, fichiers, avantC] = VOIES[voie], lots = 'TQ'.includes(voie);
   $('vu').textContent = x ? x.essai : 'Aucun essai connu avec cette IA.';
+  $('avant').replaceChildren(...(x ? x.avant : []).map(([d, v]) => { const li = document.createElement('li'), b = document.createElement('strong'); b.textContent = d; li.append(b, ` : ${v}.`); return li; }));
+  $('bloc-avant').hidden = !(x && x.avant.length);
   $('deja').textContent = x && x.deja ? `Attention : pendant la campagne du 29/12/2026, KEO était déjà présent dans cette IA (${x.deja}). Retirez-le pour cet essai.` : '';
   $('voie').textContent = texte; $('fichiers-titre').textContent = titre; $('c-avant').textContent = avantC;
   document.querySelectorAll('.seul').forEach(e => { e.hidden = lots; }); document.querySelectorAll('.lots').forEach(e => { e.hidden = !lots; });
